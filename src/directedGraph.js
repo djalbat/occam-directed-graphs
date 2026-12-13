@@ -444,12 +444,12 @@ export default class DirectedGraph {
     delete this.vertexMap[vertexName];
   }
 
-  deleteStrandedVertexes() {
+  removeStrandedVertexes() {
     const strandedVertexes = this.findStrandedVertexes(),
           strandedVertexNames = strandedVertexes.map((strandedVertex) => {
             const strandedVertexName = strandedVertex.getName();
 
-            this.deleteVertexByVertexName(strandedVertexName);
+            this.removeVertexByVertexName(strandedVertexName);
 
             return strandedVertexName;
           });

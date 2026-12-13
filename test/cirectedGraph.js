@@ -372,7 +372,7 @@ describe("DirectedGraph", () => {
     });
   });
 
-  describe("deleteStrandedVertexes", () => {
+  describe("removeStrandedVertexes", () => {
     let directedGraph;
 
     const vertexNames = [
@@ -387,7 +387,7 @@ describe("DirectedGraph", () => {
     });
 
     it("removes the stranded vertexes and returns their names", () => {
-      const strandedVertexNames = directedGraph.deleteStrandedVertexes();
+      const strandedVertexNames = directedGraph.removeStrandedVertexes();
 
       assert.deepEqual(strandedVertexNames, vertexNames);
     });
