@@ -372,6 +372,27 @@ describe("DirectedGraph", () => {
     });
   });
 
+  describe("deleteStrandedVertexes", () => {
+    let directedGraph;
+
+    const vertexNames = [
+      "a",
+      "b",
+      "c",
+      "d"
+    ];
+
+    before(() => {
+      directedGraph = directedGraphFromVertexNames(vertexNames);
+    });
+
+    it("removes the stranded vertexes and returns their names", () => {
+      const strandedVertexNames = directedGraph.deleteStrandedVertexes();
+
+      assert.deepEqual(strandedVertexNames, vertexNames);
+    });
+  });
+
   describe("removeVertexByVertexName", () => {
     describe("the vertex has one immediate predecessor", () => {
       let directedGraph;
@@ -566,6 +587,16 @@ describe("DirectedGraph", () => {
     });
   });
 });
+
+function directedGraphFromVertexNames(vertexNames) {
+  const directedGraph = DirectedGraph.fromNothing();
+
+  vertexNames.forEach((vertexName) => {
+    directedGraph.addVertexByVertexName(vertexName);
+  });
+
+  return directedGraph;
+}
 
 function directedGraphFromVertexNamesArray(vertexNamesArray) {
   const directedGraph = DirectedGraph.fromNothing(),

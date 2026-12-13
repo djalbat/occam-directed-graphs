@@ -9,7 +9,7 @@ import Vertex from "./vertex";
 import { orderIndexes, indexesFromVertexes } from "./utilities/index";
 import { orderVertexes, vertexNamesFromVertexes } from "./utilities/vertex";
 
-const { first } = arrayUtilities;
+const { find, first } = arrayUtilities;
 
 export default class DirectedGraph {
   constructor(vertexMap) {
@@ -423,12 +423,38 @@ export default class DirectedGraph {
     });
   }
 
+  findStrandedVertexes() {
+    const vertexes = this.getVertexes(),
+          strandedVertexes = find(vertexes, (vertex) => {
+            const vertexStranded = vertex.isStranded();
+
+            if (vertexStranded) {
+              return true;
+            }
+          });
+
+    return strandedVertexes;
+  }
+
   setVertexByVertexName(vertexName, vertex) {
     this.vertexMap[vertexName] = vertex;
   }
 
   deleteVertexByVertexName(vertexName) {
     delete this.vertexMap[vertexName];
+  }
+
+  deleteStrandedVertexes() {
+    const strandedVertexes = this.findStrandedVertexes(),
+          strandedVertexNames = strandedVertexes.map((strandedVertex) => {
+            const strandedVertexName = strandedVertex.getName();
+
+            this.deleteVertexByVertexName(strandedVertexName);
+
+            return strandedVertexName;
+          });
+
+    return strandedVertexNames;
   }
 
   static fromNothing() {
